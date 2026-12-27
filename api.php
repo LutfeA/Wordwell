@@ -14,10 +14,21 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     respond(405, ['message' => 'Only GET requests are supported.']);
 }
 $random = isset($_GET['random']) && $_GET['random'] === '1';
-$raw = $_GET['word'] ?? '';
-$word = is_string($raw) ? strtolower(trim($raw)) : '';
-if (!$random && (strlen($word) > 50 || !preg_match('/^[a-z]+(?:[ -][a-z]+)*$/D', $word))) {
-    respond(400, ['message' => 'Enter a valid English word (up to 50 characters).']);
+if (!$random) {
+    $raw = $_GET['word'] ?? '';
+    if (!is_string($raw)) {
+        respond(400, ['message' => 'Search for one word at a time.']);
+    }
+    $word = strtolower(trim($raw));
+    if ($word === '') {
+        respond(400, ['message' => 'Enter a word to search.']);
+    }
+    if (strlen($word) > 50) {
+        respond(400, ['message' => 'Use 50 characters or fewer.']);
+    }
+    if (!preg_match('/^[a-z]+(?:[ -][a-z]+)*$/D', $word)) {
+        respond(400, ['message' => 'Use English letters with a single space or hyphen between words.']);
+    }
 }
 try {
     $pdo = database();
@@ -37,6 +48,6 @@ try {
     unset($entry['id']);
     respond(200, ['entry' => $entry]);
 } catch (Throwable $error) {
-    error_log('Wordwell database error: ' . $error->getMessage());
-    respond(503, ['message' => 'The dictionary database is unavailable. Check the server configuration.']);
+    error_log('Wordwell lookup failed: ' . get_class($error) . ' (code ' . $error->getCode() . ')');
+    respond(503, ['message' => 'The dictionary is temporarily unavailable. Please try again later.']);
 }

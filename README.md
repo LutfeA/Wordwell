@@ -1,7 +1,7 @@
 # Wordwell
 
 A small English synonym dictionary for the UNIX Environment & Tools course.
-The web application uses HTML, CSS, JavaScript, PHP (PDO) and MySQL. It contains 60 searchable English words, each with curated synonyms, a definition and an example. Search is exact and case-insensitive; synonyms can be copied but are not necessarily all independent searchable entries.
+The web application uses HTML, CSS, JavaScript, PHP (PDO) and MySQL. The seed data contains 80 searchable entries and 398 synonym links. Search is exact and case-insensitive. Some synonyms have their own entries. For example, you can search for both `happy` and `joyful`.
 
 ## Files
 
@@ -62,6 +62,27 @@ Expected status codes: 200, 404, 200. Invalid input receives 400. An unavailable
 
 `DB_HOST` defaults to `127.0.0.1`, `DB_NAME` to `wordwell`, and `DB_USER` to `wordwell_app`. Set `DB_PASSWORD` in the server environment. The application uses only SELECT privileges. No external API, CDN, framework or paid dependency is required.
 
-## Course work remaining
+## Checking a deployment
+
+The MySQL container imports `database.sql` when the data volume is first created. Rebuilding the web image leaves an existing database in place. For a server with the original 60 words, back up the database first. From the deployed checkout, run this once with the same Compose project name and environment as the running stack.
+
+```bash
+sed -n '/^-- Additional dictionary entries$/,$p' database.sql |
+  docker compose -p wordwell exec -T db sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" exec mysql -u"$MYSQL_USER" "$MYSQL_DATABASE"'
+```
+
+This imports only the new rows. The database user needs INSERT and SELECT permissions. If the app user has read-only access, have the database administrator import that section instead. Keep the existing volume.
+
+Run the search checks with Bash, curl and PHP CLI. Use the web server's base URL without a trailing slash.
+
+```bash
+bash tests/search.sh http://127.0.0.1:8080
+```
+
+For the PHP development server above, use port 8000. The checks only send HTTP requests. They cover normalized input, multiword and hyphenated entries, random lookup, validation errors, missing words and an unsupported HTTP method.
+
+## Original project notes
+
+The following note predates the Dockerfile, Jenkinsfile and Bash script. See the deployment steps above for the current version.
 
 This package is only the website. Team members should perform their own real Git commits, Bash upload automation, SSH setup, Docker packaging, Jenkins integration/deployment and end-to-end tests as specified by the instructor. Apache/Docker deployment configuration is intentionally left for those later stages. Keep credentials out of Git and do not use the development server as a public production server.
