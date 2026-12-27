@@ -380,3 +380,129 @@ INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'judicious' FROM words
 INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'thoughtful' FROM words WHERE word = 'wise';
 INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'discerning' FROM words WHERE word = 'wise';
 COMMIT;
+
+-- Additional dictionary entries
+START TRANSACTION;
+INSERT IGNORE INTO words (word, part_of_speech, definition, example) VALUES
+    ('joyful', 'adjective', 'Feeling or showing great happiness.', 'The crowd was joyful after the final whistle.'),
+    ('courageous', 'adjective', 'Willing to act despite danger or fear.', 'It took a courageous decision to speak up.'),
+    ('peaceful', 'adjective', 'Free from noise or disturbance.', 'The library was peaceful before the doors opened.'),
+    ('reliable', 'adjective', 'Consistently working well or keeping promises.', 'We need a reliable bus service for the early shift.'),
+    ('precise', 'adjective', 'Exact and clear about the details.', 'The recipe gives precise measurements for each ingredient.'),
+    ('difficult', 'adjective', 'Requiring considerable effort or skill.', 'The last question was difficult to answer.'),
+    ('well-known', 'adjective', 'Recognized by many people.', 'A well-known writer visited our school.'),
+    ('useful', 'adjective', 'Helping someone achieve a purpose.', 'The map was useful on our first day in town.'),
+    ('discover', 'verb', 'To find something that was previously unknown.', 'We hope to discover a shorter route to campus.'),
+    ('assist', 'verb', 'To help someone with a task.', 'Two volunteers will assist the visitors.'),
+    ('repair', 'verb', 'To make something damaged work again.', 'The mechanic can repair the bicycle today.'),
+    ('protect', 'verb', 'To keep someone or something safe from harm.', 'These cases protect the instruments during travel.'),
+    ('beginning', 'noun', 'The point at which something starts.', 'The first rain marked the beginning of winter.'),
+    ('mistake', 'noun', 'An action or judgment that is wrong.', 'A spelling mistake changed the meaning of the sentence.'),
+    ('solution', 'noun', 'A way of dealing with a problem.', 'The team found a solution to the delay.'),
+    ('goal', 'noun', 'Something a person intends to achieve.', 'My goal is to read one book each month.'),
+    ('opportunity', 'noun', 'A suitable time or situation to do something.', 'The workshop gave us an opportunity to practice.'),
+    ('look up', 'verb', 'To search for information in a reference source.', 'You can look up a word in the dictionary.'),
+    ('rapid', 'adjective', 'Happening or moving very quickly.', 'We made rapid progress after the first test.'),
+    ('honesty', 'noun', 'The quality of telling the truth and acting fairly.', 'We appreciated her honesty about the mistake.');
+
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'happy' FROM words WHERE word = 'joyful';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'cheerful' FROM words WHERE word = 'joyful';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'delighted' FROM words WHERE word = 'joyful';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'elated' FROM words WHERE word = 'joyful';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'glad' FROM words WHERE word = 'joyful';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'brave' FROM words WHERE word = 'courageous';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'bold' FROM words WHERE word = 'courageous';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'fearless' FROM words WHERE word = 'courageous';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'daring' FROM words WHERE word = 'courageous';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'valiant' FROM words WHERE word = 'courageous';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'quiet' FROM words WHERE word = 'peaceful';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'calm' FROM words WHERE word = 'peaceful';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'serene' FROM words WHERE word = 'peaceful';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'tranquil' FROM words WHERE word = 'peaceful';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'still' FROM words WHERE word = 'peaceful';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'dependable' FROM words WHERE word = 'reliable';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'trustworthy' FROM words WHERE word = 'reliable';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'steady' FROM words WHERE word = 'reliable';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'consistent' FROM words WHERE word = 'reliable';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'faithful' FROM words WHERE word = 'reliable';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'exact' FROM words WHERE word = 'precise';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'accurate' FROM words WHERE word = 'precise';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'specific' FROM words WHERE word = 'precise';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'definite' FROM words WHERE word = 'precise';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'unambiguous' FROM words WHERE word = 'precise';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'hard' FROM words WHERE word = 'difficult';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'challenging' FROM words WHERE word = 'difficult';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'tough' FROM words WHERE word = 'difficult';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'demanding' FROM words WHERE word = 'difficult';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'arduous' FROM words WHERE word = 'difficult';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'famous' FROM words WHERE word = 'well-known';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'renowned' FROM words WHERE word = 'well-known';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'celebrated' FROM words WHERE word = 'well-known';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'noted' FROM words WHERE word = 'well-known';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'prominent' FROM words WHERE word = 'well-known';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'helpful' FROM words WHERE word = 'useful';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'practical' FROM words WHERE word = 'useful';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'valuable' FROM words WHERE word = 'useful';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'handy' FROM words WHERE word = 'useful';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'beneficial' FROM words WHERE word = 'useful';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'find' FROM words WHERE word = 'discover';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'uncover' FROM words WHERE word = 'discover';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'detect' FROM words WHERE word = 'discover';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'locate' FROM words WHERE word = 'discover';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'identify' FROM words WHERE word = 'discover';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'help' FROM words WHERE word = 'assist';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'aid' FROM words WHERE word = 'assist';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'support' FROM words WHERE word = 'assist';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'guide' FROM words WHERE word = 'assist';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'lend a hand' FROM words WHERE word = 'assist';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'fix' FROM words WHERE word = 'repair';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'mend' FROM words WHERE word = 'repair';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'restore' FROM words WHERE word = 'repair';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'patch' FROM words WHERE word = 'repair';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'service' FROM words WHERE word = 'repair';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'guard' FROM words WHERE word = 'protect';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'defend' FROM words WHERE word = 'protect';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'shield' FROM words WHERE word = 'protect';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'safeguard' FROM words WHERE word = 'protect';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'preserve' FROM words WHERE word = 'protect';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'start' FROM words WHERE word = 'beginning';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'onset' FROM words WHERE word = 'beginning';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'opening' FROM words WHERE word = 'beginning';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'outset' FROM words WHERE word = 'beginning';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'commencement' FROM words WHERE word = 'beginning';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'error' FROM words WHERE word = 'mistake';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'slip' FROM words WHERE word = 'mistake';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'blunder' FROM words WHERE word = 'mistake';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'oversight' FROM words WHERE word = 'mistake';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'misstep' FROM words WHERE word = 'mistake';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'answer' FROM words WHERE word = 'solution';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'remedy' FROM words WHERE word = 'solution';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'fix' FROM words WHERE word = 'solution';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'resolution' FROM words WHERE word = 'solution';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'way out' FROM words WHERE word = 'solution';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'aim' FROM words WHERE word = 'goal';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'objective' FROM words WHERE word = 'goal';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'target' FROM words WHERE word = 'goal';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'purpose' FROM words WHERE word = 'goal';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'ambition' FROM words WHERE word = 'goal';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'chance' FROM words WHERE word = 'opportunity';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'opening' FROM words WHERE word = 'opportunity';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'occasion' FROM words WHERE word = 'opportunity';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'possibility' FROM words WHERE word = 'opportunity';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'prospect' FROM words WHERE word = 'opportunity';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'search for' FROM words WHERE word = 'look up';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'check' FROM words WHERE word = 'look up';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'find' FROM words WHERE word = 'look up';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'consult' FROM words WHERE word = 'look up';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'research' FROM words WHERE word = 'look up';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'fast' FROM words WHERE word = 'rapid';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'quick' FROM words WHERE word = 'rapid';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'swift' FROM words WHERE word = 'rapid';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'speedy' FROM words WHERE word = 'rapid';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'brisk' FROM words WHERE word = 'rapid';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'truthfulness' FROM words WHERE word = 'honesty';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'integrity' FROM words WHERE word = 'honesty';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'sincerity' FROM words WHERE word = 'honesty';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'candor' FROM words WHERE word = 'honesty';
+INSERT IGNORE INTO synonyms (word_id, synonym) SELECT id, 'frankness' FROM words WHERE word = 'honesty';
+COMMIT;
