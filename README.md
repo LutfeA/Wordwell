@@ -86,3 +86,10 @@ For the PHP development server above, use port 8000. The checks only send HTTP r
 The following note predates the Dockerfile, Jenkinsfile and Bash script. See the deployment steps above for the current version.
 
 This package is only the website. Team members should perform their own real Git commits, Bash upload automation, SSH setup, Docker packaging, Jenkins integration/deployment and end-to-end tests as specified by the instructor. Apache/Docker deployment configuration is intentionally left for those later stages. Keep credentials out of Git and do not use the development server as a public production server.
+## Git Practice
+
+This section was added while practicing Git and GitHub.
+
+- Created a feature branch.
+- Modified the README file.
+- Practiced Git commands.
